@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy | Student Assignment Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+
+            <div>
+                <h1>StudyBuddy</h1>
+                <p>Assignment Planner</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" data-scroll="dashboardSection">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-scroll="assignmentSection">
+                <span>▤</span>
+                Assignments
+            </button>
+
+            <button class="nav-item" data-scroll="addSection">
+                <span>＋</span>
+                Add Assignment
+            </button>
+
+            <button class="nav-item" data-scroll="filterSection">
+                <span>⌕</span>
+                Filters
+            </button>
+        </nav>
+
+        <div class="sidebar-card">
+            <p class="eyebrow">STUDY TIP</p>
+            <h3>One task at a time.</h3>
+            <p>Break big deadlines into smaller wins.</p>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>MTM6302 Final Project</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h2>Good to see you 👋</h2>
+            </div>
+
+            <div class="date-pill" id="currentDate"></div>
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero-section" id="dashboardSection">
+
+            <div class="hero-copy">
+                <p class="eyebrow light">YOUR STUDY OVERVIEW</p>
+
+                <h2>
+                    Stay ahead of your
+                    <span>deadlines.</span>
+                </h2>
+
+                <p>
+                    Organize assignments, track progress and keep
+                    your semester under control.
+                </p>
+
+                <button class="hero-button" data-scroll="addSection">
+                    + Add New Assignment
+                </button>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-card floating-one">
+                    <span class="mini-dot purple"></span>
+                    Upcoming
+                    <strong id="heroUpcoming">0</strong>
+                </div>
+
+                <div class="floating-card floating-two">
+                    <span class="mini-dot coral"></span>
+                    Completed
+                    <strong id="heroCompleted">0</strong>
+                </div>
+
+                <div class="illustration-circle">
+                    <div class="book-shape">✓</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="summary-grid">
+
+            <article class="stat-card purple-card">
+                <div class="stat-icon">▣</div>
+
+                <div>
+                    <p>Total Assignments</p>
+                    <h3 id="totalCount">0</h3>
+                </div>
+            </article>
+
+            <article class="stat-card green-card">
+                <div class="stat-icon">✓</div>
+
+                <div>
+                    <p>Completed</p>
+                    <h3 id="completedCount">0</h3>
+                </div>
+            </article>
+
+            <article class="stat-card orange-card">
+                <div class="stat-icon">◷</div>
+
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingCount">0</h3>
+                </div>
+            </article>
+
+            <article class="stat-card coral-card">
+                <div class="stat-icon">◎</div>
+
+                <div>
+                    <p>Progress</p>
+                    <h3 id="progressPercent">0%</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-panel">
+
+            <div>
+                <p class="eyebrow">WEEKLY PROGRESS</p>
+                <h3>You’re building momentum.</h3>
+                <p id="progressText">0 of 0 assignments completed</p>
+            </div>
+
+            <div class="progress-content">
+                <div class="progress-number" id="progressCircleText">0%</div>
+
+                <div class="progress-track">
+                    <div id="progressFill"></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <div class="content-grid">
+
+            <!-- ADD FORM -->
+            <section class="panel add-panel" id="addSection">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PLAN IT</p>
+                        <h3>Add Assignment</h3>
+                    </div>
+
+                    <div class="heading-icon">＋</div>
+                </div>
+
+                <form id="assignmentForm">
+
+                    <input type="hidden" id="editId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label for="title">Assignment Title *</label>
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="e.g. JavaScript Final Project"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Course *</label>
+                            <input
+                                type="text"
+                                id="course"
+                                placeholder="e.g. MTM6302"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date *</label>
+                            <input
+                                type="date"
+                                id="dueDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Priority *</label>
+
+                            <div class="priority-options">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="priority"
+                                        value="Low"
+                                    >
+                                    <span class="priority-option low-option">
+                                        Low
+                                    </span>
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="priority"
+                                        value="Medium"
+                                    >
+                                    <span class="priority-option medium-option">
+                                        Medium
+                                    </span>
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="priority"
+                                        value="High"
+                                    >
+                                    <span class="priority-option high-option">
+                                        High
+                                    </span>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="notes">Notes</label>
+
+                            <textarea
+                                id="notes"
+                                rows="4"
+                                placeholder="Add details, reminders or study notes..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="submitButton">
+                            Add Assignment
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEdit"
+                            class="secondary-button hidden"
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- FILTERS -->
+            <section class="panel filters-panel" id="filterSection">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">FIND IT FAST</p>
+                        <h3>Filter Assignments</h3>
+                    </div>
+
+                    <button class="clear-button" id="clearFilters">
+                        Clear
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchInput">Search</label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search assignments..."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="courseFilter">Course</label>
+
+                    <select id="courseFilter">
+                        <option value="all">All Courses</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priorityFilter">Priority</label>
+
+                    <select id="priorityFilter">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusFilter">Status</label>
+
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ASSIGNMENTS -->
+        <section class="assignments-panel" id="assignmentSection">
+
+            <div class="assignments-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR WORK</p>
+                    <h3>My Assignments</h3>
+                    <p>Automatically sorted by the closest due date.</p>
+                </div>
+
+                <div class="assignment-count-pill">
+                    <span id="visibleCount">0</span>
+                    shown
+                </div>
+
+            </div>
+
+            <div id="assignmentList" class="assignment-list"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
